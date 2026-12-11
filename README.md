@@ -1,3 +1,9 @@
+# 彩虹短剧
+
+基于 [kuoluoss/zhenguojian](https://github.com/kuoluoss/zhenguojian)（真果鉴）二次开发的全站源版本，遵循 GPL-3.0 协议（见 LICENSE）。改动：应用名「彩虹短剧」、包名 `com.caihong.duanju`、彩虹图标、更新通道指向本仓库；站源失效时自行修复（如移除黄果AI 已下线的 AI换脸/AI魔改 分类）。以下为上游说明。
+
+---
+
 # 真果鉴
 
 多站源短剧浏览与在线播放应用，Android 手机版。基于开源项目 [Topkill/guoapp3](https://github.com/Topkill/guoapp3) 二次开发与改版。

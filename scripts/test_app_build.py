@@ -31,8 +31,8 @@ class AppBuildTests(unittest.TestCase):
         variant = BuildVariant.from_dart_defines(dart_defines(
             'OTHER=中文', 'EDITION=all', 'VALUE=a=b'))
         self.assertTrue(variant.all_sources)
-        self.assertEqual(variant.name, '真果鉴')
-        self.assertEqual(variant.slug, 'zhenguojian')
+        self.assertEqual(variant.name, '彩虹短剧')
+        self.assertEqual(variant.slug, 'caihong-duanju')
 
     def test_languo_edition_decodes(self):
         variant = BuildVariant.from_dart_defines(dart_defines('EDITION=languo'))
@@ -48,7 +48,7 @@ class AppBuildTests(unittest.TestCase):
     def test_each_edition_has_its_own_name_and_slug(self):
         for edition, name, slug in [
             ('hongguo', '红果鉴', 'hongguojian'),
-            ('all', '真果鉴', 'zhenguojian'),
+            ('all', '彩虹短剧', 'caihong-duanju'),
             ('languo', '蓝果鉴', 'languojian'),
         ]:
             variant = BuildVariant(edition)
@@ -63,7 +63,7 @@ class AppBuildTests(unittest.TestCase):
             original = {'CFBundleIdentifier': 'com.duanju.duanjuApp', 'CFBundleVersion': '9'}
             path.write_bytes(plistlib.dumps(original))
             for edition, name, slug in [
-                ('all', '真果鉴', 'zhenguojian'),
+                ('all', '彩虹短剧', 'caihong-duanju'),
                 ('languo', '蓝果鉴', 'languojian'),
                 ('hongguo', '红果鉴', 'hongguojian'),
             ]:
@@ -79,10 +79,10 @@ class AppBuildTests(unittest.TestCase):
         branding = Path(__file__).resolve().parents[1] / 'windows/runner/app_branding.cmake'
         for flags, expected in [
             ([], '红果鉴'),
-            (['EDITION=all'], '真果鉴'),
+            (['EDITION=all'], '彩虹短剧'),
             (['EDITION=languo'], '蓝果鉴'),
             (['EDITION=hongguo'], '红果鉴'),
-            (['ALL_SOURCES=true'], '真果鉴'),
+            (['ALL_SOURCES=true'], '彩虹短剧'),
         ]:
             with self.subTest(flags=flags), tempfile.TemporaryDirectory() as temporary:
                 script = Path(temporary) / 'check.cmake'

@@ -4,7 +4,7 @@ import "errors"
 
 // buildEdition 由链接参数注入，取值：
 //   - "hongguo"：红果鉴，只含红果；
-//   - "all"：真果鉴，含全部站源（含蓝果）；
+//   - "all"：彩虹短剧，含全部站源（含蓝果）；
 //   - "languo"：蓝果鉴，只含蓝果。
 var buildEdition = "hongguo"
 

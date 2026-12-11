@@ -3,7 +3,7 @@ from dataclasses import dataclass
 
 EDITIONS = {
     'hongguo': ('红果鉴', 'hongguojian'),
-    'all': ('真果鉴', 'zhenguojian'),
+    'all': ('彩虹短剧', 'caihong-duanju'),
     'languo': ('蓝果鉴', 'languojian'),
 }
 DEFAULT_EDITION = 'hongguo'
@@ -59,4 +59,4 @@ class BuildVariant:
 
 def add_variant_argument(parser):
     parser.add_argument('--edition', choices=list(EDITIONS), default=DEFAULT_EDITION,
-                        help='构建版本：hongguo=红果鉴（仅红果）/ all=真果鉴（全源含蓝果）/ languo=蓝果鉴（仅蓝果）')
+                        help='构建版本：hongguo=红果鉴（仅红果）/ all=彩虹短剧（全源含蓝果）/ languo=蓝果鉴（仅蓝果）')

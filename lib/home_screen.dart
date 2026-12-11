@@ -1190,7 +1190,7 @@ class _HomeScreenState extends State<HomeScreen> with WidgetsBindingObserver {
                           const AboutCredit(
                             name: '软萌小正太',
                             role: '本应用改版与维护',
-                            url: 'https://github.com/kuoluoss/zhenguojian',
+                            url: 'https://github.com/tianyahfhjjj/zhenguojian',
                           ),
                           const SizedBox(height: 8),
                           Align(
