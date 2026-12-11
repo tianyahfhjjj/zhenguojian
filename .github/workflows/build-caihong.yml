@@ -1,0 +1,73 @@
+name: Build Caihong Duanju APK
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+
+permissions:
+  contents: write
+
+concurrency:
+  group: build-caihong
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    env:
+      GOPROXY: https://proxy.golang.org,direct
+      GOSUMDB: sum.golang.org
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+
+      - uses: actions/setup-go@v5
+        with:
+          go-version: '1.24.x'
+          cache-dependency-path: native/go.sum
+
+      - uses: subosito/flutter-action@v2
+        with:
+          flutter-version: '3.47.4'
+          channel: stable
+          cache: true
+
+      - uses: android-actions/setup-android@v3
+
+      - name: Install Android SDK 36 and NDK
+        run: |
+          sdkmanager --install "platforms;android-36" "ndk;28.2.13676358"
+          echo "ANDROID_NDK_HOME=$ANDROID_SDK_ROOT/ndk/28.2.13676358" >> "$GITHUB_ENV"
+
+      - name: Build APK (all sources, arm64-v8a)
+        run: python3 scripts/build_android.py --abi arm64-v8a --edition all
+
+      - name: Show artifacts
+        run: ls -lh dist/android/
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: caihong-duanju-apk
+          path: dist/android/*.apk
+          if-no-files-found: error
+
+      - name: Publish GitHub Release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          version=$(grep -E '^version:' pubspec.yaml | awk '{print $2}')
+          tag="v${version%%+*}"
+          echo "version=$version tag=$tag"
+          if gh release view "$tag" >/dev/null 2>&1; then
+            gh release upload "$tag" dist/android/*.apk dist/android/SHA256SUMS.txt --clobber
+          else
+            gh release create "$tag" dist/android/*.apk dist/android/SHA256SUMS.txt \
+              --title "彩虹短剧 $tag" \
+              --notes "彩虹短剧全站源版（arm64-v8a），基于真果鉴 GPL-3.0 二次开发。包名 com.caihong.duanju，可与官方版共存。红果播放可能失败（取决于官方放行），蓝果需开 VPN。"
+          fi
